@@ -1923,37 +1923,46 @@ const BUSINESS_LVL1_DESC_TO_CODE_NORM: Record<string, string> =
   );
 
 function sheetToRawRows(ws: XLSX.WorkSheet): RawRow[] {
-  const aoa = XLSX.utils.sheet_to_json<any[]>(ws, { header: 1, raw: true });
+  const aoa = XLSX.utils.sheet_to_json<any[]>(ws, { header: 1, raw: true, defval: "" });
+  if (!aoa.length) return [];
+
+  const headers = (aoa[0] ?? []).map((h: any) => norm(String(h)));
+  const col = (name: string) => {
+    const i = headers.indexOf(norm(name));
+    if (i < 0) throw new Error(`Dashboard Data is missing column "${name}".`);
+    return i;
+  };
+
+  const iDate    = col("Report Date");
+  const iCount   = col("Worker Count");
+  const iEmpType = col("Worker Reg / Temp Desc"); // or "Per Type Desc" (see question below)
+  const iGroupF  = col("Per Type Desc");
+  const iCountry = col("Work Location Country Desc");
+  const iBizLvl1 = col("Business Lvl 1 (Group) Desc");
+
   const data = aoa.slice(1);
 
-  return data
-    .map((r) => {
-      const count = Number(r?.[1] ?? 0);
-      const employeeType = String(r?.[2] ?? "").trim();
-      const groupF = String(r?.[5] ?? "").trim();
-      const workLocationCountryDesc = String(r?.[8] ?? "").trim();
-      const rawGroupJDesc = String(r?.[9] ?? "").trim();
-      const groupJ =
-        BUSINESS_LVL1_DESC_TO_CODE_NORM[norm(rawGroupJDesc)] ?? rawGroupJDesc;
+  // Keep only the most recent Report Date snapshot
+  const toTime = (v: any) => {
+    const d = parseExcelDate(v);
+    return d ? d.getTime() : -Infinity;
+  };
+  const latest = Math.max(...data.map((r) => toTime(r[iDate])));
+  const current = data.filter((r) => toTime(r[iDate]) === latest);
 
+  return current
+    .map((r) => {
+      const count = Number(r[iCount] ?? 0);
+      const rawGroupJDesc = String(r[iBizLvl1] ?? "").trim();
       return {
         count: Number.isFinite(count) ? count : 0,
-        employeeType: employeeType || "N/A",
-        groupF: groupF || "N/A",
-        groupJ: groupJ || "N/A",
-        workLocationCountryDesc: workLocationCountryDesc || "N/A",
+        employeeType: String(r[iEmpType] ?? "").trim() || "N/A",
+        groupF: String(r[iGroupF] ?? "").trim() || "N/A",
+        groupJ: BUSINESS_LVL1_DESC_TO_CODE_NORM[norm(rawGroupJDesc)] ?? (rawGroupJDesc || "N/A"),
+        workLocationCountryDesc: String(r[iCountry] ?? "").trim() || "N/A",
       };
     })
-    .filter(
-      (r) =>
-        !(
-          r.employeeType === "N/A" &&
-          r.groupF === "N/A" &&
-          r.groupJ === "N/A" &&
-          r.workLocationCountryDesc === "N/A" &&
-          r.count === 0
-        )
-    );
+    .filter((r) => r.workLocationCountryDesc !== "N/A" || r.count !== 0);
 }
 
 function groupSum(rows: RawRow[], key: keyof RawRow) {
