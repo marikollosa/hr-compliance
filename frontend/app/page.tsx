@@ -1305,14 +1305,31 @@ export default function Page() {
           }),
         ];
 
-        const byF = groupSum(rows, "groupF")
-          .sort((a, b) => b.value - a.value)
-          .slice(0, 12);
+        // Pie categories: Regular, Temporary, OSC, AC (in that order)
+const pieOrder = ["Regular", "Temporary", "OSC", "AC"];
+const pieTotals = new Map<string, number>(pieOrder.map((k) => [k, 0]));
+
+for (const r of rows) {
+  let cat: string | null = null;
+  const regTemp = norm(r.employeeType); // Worker Reg / Temp Desc
+  const perType = norm(r.groupF);       // Per Type Desc
+
+  if (regTemp === "regular") cat = "Regular";
+  else if (regTemp === "temporary") cat = "Temporary";
+  else if (perType === "outsourced service contractor") cat = "OSC";
+  else if (perType === "agency contractor") cat = "AC";
+
+  if (cat) pieTotals.set(cat, (pieTotals.get(cat) ?? 0) + r.count);
+}
+
+const byF = pieOrder
+  .map((k) => ({ key: k, value: pieTotals.get(k) ?? 0 }))
+  .filter((x) => x.value > 0);
 
         setCwDash({
           table1,
           table2,
-          pieTitle: "Distribution by Group (Column F)",
+          pieTitle: "Workforce Distribution",
           pieLabels: byF.map((x) => x.key),
           pieValues: byF.map((x) => x.value),
         });
