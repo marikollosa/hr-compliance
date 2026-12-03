@@ -53,562 +53,230 @@ type SlideMapping = Record<number, Record<string, CellSpec>>;
 
 /**
  * -----------------------------
- * MAPPINGS
+ * UPDATED PROJECT MAPPINGS
  * -----------------------------
+ */
+
+/**
+ * WFR
+ *
+ * Current WFR-specific form fields run from DK through ES.
  */
 const WFR_MAPPING: SlideMapping = {
   1: {
     "NAME OF PROJECT": { type: "cell", ref: "F2" },
   },
+
   3: {
-    "[1]": { type: "cell", value: "N/A" },
+    // The revised WFR section does not contain a separate short-description field.
+    "[1]": { type: "const", value: "N/A" },
   },
+
   4: {
-    "[1]": { type: "cell", ref: "I2" },
-    "[2]": { type: "cell", value: "N/A" },
-    "[3]": { type: "cell", ref: "G2" },
-    "[4]": { type: "cell", ref: "H2" },
-    "[5]": { type: "cell", ref: "J2" },
-    "[6]": { type: "cell", ref: "DH2" },
+    "[1]": { type: "cell", ref: "DV2" }, // Project L2
+    "[2]": { type: "cell", ref: "DW2" }, // Project L3
+    "[3]": { type: "cell", ref: "G2" },  // Project Owner
+    "[4]": { type: "cell", ref: "H2" },  // Project Lead
+    "[5]": { type: "cell", ref: "J2" },  // MOC & Comms Lead
+    "[6]": { type: "cell", ref: "DK2" }, // NDA
   },
+
   5: {
-    "[1]": { type: "cell", ref: "DI2" },
-    "[2]": { type: "cell", ref: "DJ2" },
+    "[1]": { type: "cell", ref: "DL2" }, // Target quarter
+    "[2]": { type: "cell", ref: "DM2" }, // Phases and timelines
   },
+
   6: {
-    "[1]": { type: "cell", ref: "DK2" },
-    "[2]": { type: "cell", ref: "DL2" },
-    "[3]": { type: "cell", ref: "DM2" },
+    "[1]": { type: "cell", ref: "DN2" }, // Purpose, context and expected outcome
+    "[2]": { type: "cell", ref: "DO2" }, // Location strategy
+    "[3]": { type: "cell", ref: "DP2" }, // Implementation readiness
   },
+
   7: {
-    "[1]": { type: "cell", ref: "DN2" },
-    "[2]": { type: "cell", ref: "DO2"},
-    "[3]": { type: "cell", ref: "DP2"},
+    "[1]": { type: "cell", ref: "DQ2" }, // Performance metrics and financials
+    "[2]": { type: "cell", ref: "DR2" }, // Actions considered to avoid redundancy
+    "[3]": { type: "cell", ref: "DS2" }, // Roles in scope
   },
+
   8: {
-    "[1]": { type: "cell", ref: "DQ2" },
-    "[2]": { type: "cell", ref: "DR2" },
+    "[1]": { type: "cell", ref: "DT2" }, // Effect on roles
+    "[2]": { type: "cell", ref: "DU2" }, // Business drivers
   },
+
   9: {
-    "[1]": { type: "cell", ref: "DS2" },
-    "[2]": { type: "cell", ref: "DT2" },
-    "[3]": { type: "cell", ref: "DU2" },
-    "[4]": { type: "cell", ref: "DV2" },
+    "[1]": { type: "cell", ref: "DV2" }, // L2
+    "[2]": { type: "cell", ref: "DW2" }, // L3
+    "[3]": { type: "cell", ref: "DX2" }, // Countries
+    "[4]": { type: "cell", ref: "DY2" }, // Team members per country
   },
+
   10: {
-    "[1]": { type: "cell", ref: "DW2" },
-    "[2]": { type: "cell", ref: "DX2" },
-    "[3]": { type: "cell", ref: "DY2" },
-    "[4]": { type: "cell", ref: "DZ2" },
+    "[1]": { type: "cell", ref: "DZ2" }, // WFR-impacted team members
+    "[2]": { type: "cell", ref: "EA2" }, // Contingent workers impacted
+    "[3]": { type: "cell", ref: "EB2" }, // Type of contingent workers
+    "[4]": { type: "cell", ref: "EC2" }, // AC impact
   },
+
   11: {
-    "[1]": { type: "cell", ref: "EA2" },
-    "[2]": { type: "cell", ref: "EB2" }, 
+    "[1]": { type: "cell", ref: "ED2" }, // As-is and to-be charts
+    "[2]": { type: "cell", ref: "EE2" }, // Role responsibilities
   },
+
   12: {
-    "[1]": { type: "cell", ref: "EC2" },
+    "[1]": { type: "cell", ref: "EF2" }, // Exact role impact
   },
+
   13: {
-    "[1]": { type: "cell", ref: "ED2" },
+    "[1]": { type: "cell", ref: "EG2" }, // Business continuity and transition plan
   },
+
   14: {
-    "[1]": { type: "cell", ref: "EE2" },
-    "[2]": { type: "cell", ref: "EF2" }, 
+    "[1]": { type: "cell", ref: "EH2" }, // Redeployment within project/business
+    "[2]": { type: "cell", ref: "EI2" }, // Redeployment elsewhere in HPE
   },
+
   15: {
-    "[1]": { type: "cell", ref: "EG2" },
-    "[2]": { type: "cell", ref: "EH2" },
-    "[3]": { type: "cell", ref: "EI2" },
+    "[1]": { type: "cell", ref: "EJ2" }, // Communication start date
+    "[2]": { type: "cell", ref: "EK2" }, // Communication plan
+    "[3]": { type: "cell", ref: "EL2" }, // LR and Employment Legal review
   },
 };
 
+
+/**
+ * T&C CHANGES
+ *
+ * Current form branch runs primarily from AL through BG.
+ * Generic communications fields are EO through ER.
+ */
 const TC_MAPPING: SlideMapping = {
   1: {
     "NAME OF PROJECT": { type: "cell", ref: "F2" },
   },
+
   3: {
-    "[1]": { type: "cell", ref: "AM2" },
+    "[1]": { type: "cell", ref: "AM2" }, // Short description
   },
+
   4: {
-    "[1]": { type: "cell", ref: "I2" },
-    "[2]": { type: "cell", ref: "G2" },
-    "[3]": { type: "cell", ref: "H2" },
-    "[4]": { type: "cell", ref: "J2" },
+    "[1]": { type: "cell", ref: "I2" }, // Project L2/L3
+    "[2]": { type: "cell", ref: "G2" }, // Project Owner
+    "[3]": { type: "cell", ref: "H2" }, // Project Lead
+    "[4]": { type: "cell", ref: "J2" }, // MOC & Comms Lead
   },
+
   5: {
-    "[1]": { type: "cell", ref: "AN2" },
-    "[2]": { type: "cell", ref: "AP2" },
+    "[1]": { type: "cell", ref: "AN2" }, // Implementation date
+    "[2]": { type: "cell", ref: "AP2" }, // Phase timeframe
   },
+
   6: {
-    "[1]": { type: "cell", ref: "AQ2" },
-    "[2]": { type: "cell", ref: "AR2" },
-    "[3]": { type: "cell", ref: "AS2" },
+    "[1]": { type: "cell", ref: "AQ2" }, // Purpose and context
+    "[2]": { type: "cell", ref: "AR2" }, // Expected outcome
+    "[3]": { type: "cell", ref: "AS2" }, // Expected people impact
   },
+
   7: {
-    "[1]": { type: "cell", ref: "AT2" },
-    "[2]": { type: "join", refs: ["AU2", "AV2"], joinWith: " " },
-    "[3]": { type: "cell", ref: "AX2"},
-    "[4]": { type: "cell", ref: "AY2"},
+    "[1]": { type: "cell", ref: "AT2" }, // Financial/market information
+    "[2]": {
+      type: "join",
+      refs: ["AU2", "AV2"],
+      joinWith: " ",
+    }, // Legal trigger and explanation
+    "[3]": { type: "cell", ref: "AX2" }, // Business improvement
+    "[4]": { type: "cell", ref: "AY2" }, // Employee experience improvement
   },
+
   8: {
-    "[1]": { type: "cell", ref: "AL2" },
-    "[2]": { type: "cell", ref: "BA2" },
-    "[3]": { type: "join", refs: ["BC2", "BD2"], joinWith: " " },
+    "[1]": { type: "cell", ref: "AL2" }, // Organization
+    "[2]": { type: "cell", ref: "BA2" }, // Countries
+    "[3]": {
+      type: "join",
+      refs: ["BC2", "BD2"],
+      joinWith: " ",
+    }, // Contingent worker impact and type
   },
+
   9: {
-    "[1]": { type: "cell", ref: "BB2" },
-    "[2]": { type: "join", refs: ["BF2", "BG2"], joinWith: " " },
-    "[3]": { type: "cell", value: "N/A" },
+    "[1]": { type: "cell", ref: "BB2" }, // People impacted by country
+    "[2]": {
+      type: "join",
+      refs: ["BF2", "BG2"],
+      joinWith: " ",
+    }, // Target population impact and description
+
+    // There is no corresponding 30% question in the revised T&C branch.
+    "[3]": { type: "const", value: "N/A" },
   },
+
   10: {
-    "[1]": { type: "cell", ref: "EN2" },
-    "[2]": { type: "join", refs: ["EL2", "EM2"], joinWith: " " },
+    "[1]": { type: "cell", ref: "EQ2" }, // When to communicate
+    "[2]": {
+      type: "join",
+      refs: ["EO2", "EP2"],
+      joinWith: " ",
+    }, // How to communicate and details
   },
 };
 
+
+/**
+ * TOOLS
+ *
+ * Tool-specific form branch runs from BH through BZ.
+ * Shared privacy and AI fields run from CQ through DJ.
+ */
 const TOOLS_MAPPING: SlideMapping = {
   1: {
     "NAME OF PROJECT": { type: "cell", ref: "F2" },
   },
-  3: {
-    "[1]": { type: "cell", ref: "BI2" },
-  },
-  4: {
-    "[1]": { type: "cell", ref: "I2" },
-    "[2]": { type: "cell", ref: "G2" },
-    "[3]": { type: "cell", ref: "H2" },
-    "[4]": { type: "cell", ref: "J2" },
-  },
-  5: {
-    "[1]": { type: "cell", ref: "BJ2" },
-    "[2]": { type: "cell", ref: "BL2" },
-  },
-  6: {
-    "[1]": { type: "cell", value: "N/A" },
-    "[2]": { type: "cell", value: "N/A" },
-  },
-  7: {
-    "[1]": { type: "cell", ref: "BH2" },
-    "[2]": { type: "cell", ref: "BN2"},
-    "[3]": { type: "join", refs: ["BO2", "BP2"], joinWith: " " },
-  },
-  8: {
-    "[1]": { type: "cell", value: "N/A" },
-    "[2]": { type: "cell", value: "N/A" },
-  },
-  9: {
-    "[1]": { type: "cell", ref: "BW2" },
-    "[2]": { type: "cell", ref: "BZ2" },
-    "[3]": { type: "join", refs: ["BR2", "BS2"], joinWith: " " },
-  },
-  10: {
-    "[1]": { type: "cell", ref: "CS2" },
-    "[2]": { type: "cell", ref: "CQ2" },
-    "[3]": { type: "cell", ref: "CU2" },
-  },
-  11: {
-    "[1]": { type: "cell", ref: "CT2" },
-    "[2]": { type: "cell", ref: "CV2" },
-    "[3]": { type: "cell", ref: "CW2" },
-  },
-  12: {
-    "[1]": { type: "cell", ref: "CX2" },
-    "[2]": { type: "cell", ref: "CZ2" },
-    "[3]": { type: "cell", ref: "DA2" },
-    "[4]": { type: "cell", ref: "CR2" },
-  },
-  13: {
-    "[1]": { type: "cell", ref: "DB2" },
-    "[2]": { type: "cell", ref: "DC2" },
-    "[3]": { type: "cell", ref: "DD2" },
-    "[4]": { type: "cell", ref: "DF2" },
-  },
-  14: {
-    "[1]": { type: "cell", ref: "EN2" },
-    "[2]": { type: "join", refs: ["EL2", "EM2"], joinWith: " " },
-  },
-};
 
-const TRAININGS_MAPPING: SlideMapping = {
-  1: {
-    "NAME OF PROJECT": { type: "cell", ref: "F2" },
-  },
   3: {
-    "[1]": { type: "cell", ref: "CF2" },
+    "[1]": { type: "cell", ref: "BI2" }, // Short description
   },
-  4: {
-    "[1]": { type: "cell", ref: "I2" },
-    "[2]": { type: "cell", ref: "G2" },
-    "[3]": { type: "cell", ref: "H2" },
-    "[4]": { type: "cell", ref: "J2" },
-  },
-  5: {
-    "[1]": { type: "cell", ref: "CG2" },
-  },
-  6: {
-    "[1]": { type: "cell", value: "N/A" },
-    "[2]": { type: "cell", value: "N/A" },
-    "[3]": { type: "cell", value: "N/A" },
-    "[4]": { type: "cell", value: "N/A" },
-  },
-  7: {
-    "[1]": { type: "cell", ref: "CB2" },
-    "[2]": { type: "join", refs: ["CJ2", "CK2"], joinWith: " " },
-    "[3]": { type: "cell", ref: "CI"},
-  },
-  8: {
-    "[1]": { type: "cell", ref: "CC2" },
-    "[2]": { type: "cell", ref: "CD2" },
-  },
-  9: {
-    "[1]": { type: "cell", value: "N/A" },
-    "[2]": { type: "cell", ref: "CN2" },
-    "[3]": { type: "cell", ref: "CO2" },
-  },
-  10: {
-    "[1]": { type: "cell", ref: "CS2" },
-  },
-  11: {
-    "[1]": { type: "cell", ref: "CQ2" },
-    "[2]": { type: "cell", ref: "CU2" },
-    "[3]": { type: "cell", ref: "CT2" },
-  },
-  12: {
-    "[1]": { type: "cell", ref: "CV2" },
-    "[2]": { type: "cell", ref: "CW2" },
-    "[3]": { type: "cell", ref: "CX2" },
-  },
-  13: {
-    "[1]": { type: "cell", ref: "CZ2" },
-    "[2]": { type: "cell", ref: "DA2" },
-    "[3]": { type: "cell", ref: "CR2" },
-  },
-  14: {
-    "[1]": { type: "cell", ref: "DB2" },
-    "[2]": { type: "cell", ref: "DC2" },
-    "[3]": { type: "cell", ref: "DD2" },
-    "[4]": { type: "cell", ref: "DF2" },
-  },
-  15: {
-    "[1]": { type: "cell", ref: "EN2" },
-    "[2]": { type: "join", refs: ["EL2", "EM2"], joinWith: " " },
-  },
-};
 
-const ORG_CHANGES_MAPPING: SlideMapping = {
-  1: {
-    "NAME OF PROJECT": { type: "cell", ref: "F2" },
-  },
-  3: {
-    "[1]": { type: "cell", ref: "M2" },
-  },
   4: {
-    "[1]": { type: "cell", ref: "I2" },
-    "[2]": { type: "cell", ref: "G2" },
-    "[3]": { type: "cell", ref: "H2" },
-    "[4]": { type: "cell", ref: "J2" },
+    "[1]": { type: "cell", ref: "I2" }, // Project L2/L3
+    "[2]": { type: "cell", ref: "G2" }, // Project Owner
+    "[3]": { type: "cell", ref: "H2" }, // Project Lead
+    "[4]": { type: "cell", ref: "J2" }, // MOC & Comms Lead
   },
-  5: {
-    "[1]": { type: "cell", ref: "N2" },
-    "[2]": { type: "cell", ref: "P2" },
-  },
-  6: {
-    "[1]": { type: "cell", ref: "Q2" },
-    "[2]": { type: "cell", ref: "R2" },
-    "[3]": { type: "cell", ref: "S2" },
-  },
-  7: {
-    "[1]": { type: "cell", ref: "T2" },
-    "[2]": { type: "join", refs: ["U2", "V2"], joinWith: " " },
-    "[3]": { type: "cell", ref: "X2"},
-    "[4]": { type: "cell", ref: "Y2"},
-  },
-  8: {
-    "[1]": { type: "cell", ref: "L2" },
-    "[2]": { type: "cell", ref: "AA2" },
-    "[3]": { type: "join", refs: ["AC2", "AD2"], joinWith: " " },
-  },
-  9: {
-    "[1]": { type: "cell", ref: "AB2"},
-    "[2]": { type: "join", refs: ["AF2", "AG2"], joinWith: " " },
-  },
-  10: {
-    "[1]": { type: "cell", ref: "AH2" },
-    "[2]": { type: "cell", value: "N/A" },
-    "[3]": { type: "cell", ref: "AI2" },
-  },
-  11: {
-    "[1]": { type: "cell", ref: "EN2" },
-    "[2]": { type: "join", refs: ["EL2", "EM2"], joinWith: " " },
-  },
-};
 
-const SURVEYS_MAPPING: SlideMapping = {
-  1: {
-    "NAME OF PROJECT": { type: "cell", ref: "F2" },
-  },
-  3: {
-    "[1]": { type: "cell", ref: "CF2" },
-  },
-  4: {
-    "[1]": { type: "cell", ref: "I2" },
-    "[2]": { type: "cell", ref: "G2" },
-    "[3]": { type: "cell", ref: "H2" },
-    "[4]": { type: "cell", ref: "J2" },
-  },
   5: {
-    "[1]": { type: "cell", ref: "CG2" },
+    "[1]": { type: "cell", ref: "BJ2" }, // Implementation date
+    "[2]": { type: "cell", ref: "BL2" }, // Phase timeframe
   },
-  6: {
-    "[1]": { type: "cell", value: "N/A" },
-    "[2]": { type: "cell", value: "N/A" },
-    "[3]": { type: "cell", value: "N/A" },
-  },
-  7: {
-    "[1]": { type: "cell", ref: "CA2" },
-    "[2]": { type: "cell", ref: "CB2" },
-    "[3]": { type: "cell", ref: "CI2" }, 
-    "[4]": { type: "join", refs: ["CJ2", "CK2"], joinWith: " " },
-  },
-  8: {
-    "[1]": { type: "cell", ref: "CC2" },
-    "[2]": { type: "cell", ref: "CD2" },
-    "[3]": { type: "cell", value: "N/A" },
-  },
-  9: {
-    "[1]": { type: "cell", ref: "CR2" },
-    "[2]": { type: "cell", ref: "CN2" },
-    "[3]": { type: "cell", ref: "CO2" },
-    "[4]": { type: "cell", ref: "CS2" }, 
-  },
-  10: {
-    "[1]": { type: "cell", ref: "CQ2" },
-    "[2]": { type: "cell", ref: "CU2" },
-    "[3]": { type: "cell", ref: "CT2" },
-  },
-  11: {
-    "[1]": { type: "cell", ref: "CV2" },
-    "[2]": { type: "cell", ref: "CW2" },
-    "[3]": { type: "cell", ref: "CX2" },
-  },
-  12: {
-    "[1]": { type: "cell", ref: "CZ2" },
-    "[2]": { type: "cell", ref: "DA2" },
-  },
-  13:{
-    "[1]": { type: "cell", ref: "DB2" },
-    "[2]": { type: "cell", ref: "DC2" },
-    "[3]": { type: "cell", ref: "DF2" },
-    "[4]": { type: "cell", ref: "DD2" },
-  },
-  14: {
-    "[1]": { type: "cell", ref: "EN2" },
-    "[2]": { type: "join", refs: ["EL2", "EM2"], joinWith: " " }, 
-  },
-};
 
-const NEW_TOOLS_MAPPING: SlideMapping = {
-  1: {
-    "NAME OF PROJECT": { type: "cell", ref: "F2" },
-    "TYPE OF PROJECT": { type: "cell", ref: "K2" },
-  },
-  3: {
-    "[1]": { type: "cell", ref: "BZ2" },
-  },
-  4: {
-    "[1]": { type: "cell", ref: "I2" },
-    "[2]": { type: "const", value: "N/A" },
-    "[3]": { type: "cell", ref: "G2" },
-    "[4]": { type: "cell", ref: "H2" },
-    "[5]": { type: "cell", ref: "J2" },
-  },
-  5: {
-    "[1]": { type: "cell", ref: "CA2" },
-    "[2]": { type: "const", value: "N/A" },
-  },
   6: {
+    // These two questions are not present in the current tool branch.
     "[1]": { type: "const", value: "N/A" },
     "[2]": { type: "const", value: "N/A" },
-    "[3]": { type: "const", value: "N/A" },
-    "[4]": { type: "const", value: "N/A" },
   },
+
   7: {
+    "[1]": { type: "cell", ref: "BH2" }, // Organization
+    "[2]": { type: "cell", ref: "BN2" }, // Countries
+    "[3]": {
+      type: "join",
+      refs: ["BO2", "BP2"],
+      joinWith: " ",
+    }, // Contingent worker impact and type
+  },
+
+  8: {
+    // Voluntary/mandatory use and consequences are not present in the current branch.
     "[1]": { type: "const", value: "N/A" },
-  },
-  8: {
-    "[1]": { type: "cell", ref: "BW2" },
-    "[2]": { type: "join", refs: ["CD2", "CE2"], joinWith: " " },
-    "[3]": { type: "cell", ref: "CC2" },
-  },
-  9: {
-    "[1]": { type: "cell", ref: "BX2" },
-    "[2]": { type: "cell", ref: "CH2" },
-    "[3]": { type: "cell", ref: "CI2" },
-    "[4]": { type: "cell", ref: "BN2" },
-  },
-  10: {
-    "[1]": { type: "cell", ref: "CJ2" },
-    "[2]": { type: "cell", ref: "CK2" },
-    "[3]": { type: "cell", ref: "CL2" },
-    "[4]": { type: "cell", ref: "CM2" },
-    "[5]": { type: "cell", ref: "CN2" },
-    "[6]": { type: "cell", ref: "CO2" },
-    "[7]": { type: "cell", ref: "CP2" },
-  },
-  11: {
-    "[1]": { type: "cell", ref: "CQ2" },
-    "[2]": { type: "cell", ref: "CR2" },
-    "[3]": { type: "cell", ref: "CS2" },
-    "[4]": { type: "cell", ref: "CT2" },
-    "[5]": { type: "cell", ref: "CU2" },
-    "[6]": { type: "cell", ref: "CV2" },
-    "[7]": { type: "cell", ref: "CX2" },
-  },
-  12: {
-    "[1]": { type: "cell", ref: "CY2" },
-    "[2]": { type: "cell", ref: "CZ2" },
-    "[3]": { type: "cell", ref: "DB2" },
-    "[4]": { type: "cell", ref: "DC2" },
-  },
-  13: {
-    "[1]": { type: "cell", ref: "DG2" },
-    "[2]": { type: "cell", ref: "DI2" },
-  },
-};
-
-const CW_RISK_ASSESSMENT_MAPPING: SlideMapping = {
-  1: {
-    "[1]": { type: "cell", ref: "J2" },
-    "[2]": { type: "month_year", today: true, format: "Mon YYYY" },
-  },
-  3: {
-    "[1]": { type: "cell", ref: "K2" },
-    "[2]": { type: "cell", ref: "K3" },
-    "[3]": { type: "cell", ref: "K4" },
-    "[4]": { type: "cell", ref: "K5" },
-  },
-  4: {
-    "[1]": { type: "exceptions_summary" },
-    "[2]": { type: "data_audit_summary" },
-  },
-  5: {
-    "[A1]": { type: "cell", ref: "K2" },
-    "[A2]": { type: "cell", ref: "L2" },
-    "[A3]": { type: "cell", ref: "M2" },
-    "[A4]": { type: "cell", ref: "N2" },
-
-    "[B1]": { type: "cell", ref: "K3" },
-    "[B2]": { type: "cell", ref: "L3" },
-    "[B3]": { type: "cell", ref: "M3" },
-    "[B4]": { type: "cell", ref: "N3" },
-
-    "[C1]": { type: "cell", ref: "K4" },
-    "[C2]": { type: "cell", ref: "L4" },
-    "[C3]": { type: "cell", ref: "M4" },
-    "[C4]": { type: "cell", ref: "N4" },
-
-    "[D1]": { type: "cell", ref: "K5" },
-    "[D2]": { type: "cell", ref: "L5" },
-    "[D3]": { type: "cell", ref: "M5" },
-    "[D4]": { type: "cell", ref: "N5" },
-
-    "[E1]": { type: "cell", ref: "K6" },
-    "[E2]": { type: "cell", ref: "L6" },
-    "[E3]": { type: "cell", ref: "M6" },
-    "[E4]": { type: "cell", ref: "N6" },
-
-    "[F1]": { type: "cell", ref: "K7" },
-    "[F2]": { type: "cell", ref: "L7" },
-    "[F3]": { type: "cell", ref: "M7" },
-    "[F4]": { type: "cell", ref: "N7" },
-  },
-  6: {
-    "[A1]": { type: "cell", ref: "O2" },
-    "[A2]": { type: "cell", ref: "P2" },
-    "[A3]": { type: "cell", ref: "Q2" },
-    "[A4]": { type: "cell", ref: "R2" },
-    "[A5]": { type: "cell", ref: "S2" },
-    "[A6]": { type: "cell", ref: "T2" },
-
-    "[B1]": { type: "cell", ref: "O3" },
-    "[B2]": { type: "cell", ref: "P3" },
-    "[B3]": { type: "cell", ref: "Q3" },
-    "[B4]": { type: "cell", ref: "R3" },
-    "[B5]": { type: "cell", ref: "S3" },
-    "[B6]": { type: "cell", ref: "T3" },
-
-    "[C1]": { type: "cell", ref: "O4" },
-    "[C2]": { type: "cell", ref: "P4" },
-    "[C3]": { type: "cell", ref: "Q4" },
-    "[C4]": { type: "cell", ref: "R4" },
-    "[C5]": { type: "cell", ref: "S4" },
-    "[C6]": { type: "cell", ref: "T4" },
-
-    "[D1]": { type: "cell", ref: "O5" },
-    "[D2]": { type: "cell", ref: "P5" },
-    "[D3]": { type: "cell", ref: "Q5" },
-    "[D4]": { type: "cell", ref: "R5" },
-    "[D5]": { type: "cell", ref: "S5" },
-    "[D6]": { type: "cell", ref: "T5" },
-
-    "[E1]": { type: "cell", ref: "O6" },
-    "[E2]": { type: "cell", ref: "P6" },
-    "[E3]": { type: "cell", ref: "Q6" },
-    "[E4]": { type: "cell", ref: "R6" },
-    "[E5]": { type: "cell", ref: "S6" },
-    "[E6]": { type: "cell", ref: "T6" },
-
-    "[F1]": { type: "cell", ref: "O7" },
-    "[F2]": { type: "cell", ref: "P7" },
-    "[F3]": { type: "cell", ref: "Q7" },
-    "[F4]": { type: "cell", ref: "R7" },
-    "[F5]": { type: "cell", ref: "S7" },
-    "[F6]": { type: "cell", ref: "T7" },
-  },
-};
-
-const HR_PROGRAMS_MAPPING: SlideMapping = {
-  1: {
-    "NAME OF PROJECT": { type: "cell", ref: "F2" },
-  },
-  3: {
-    "[1]": { type: "cell", ref: "AM2" },
-  },
-  4: {
-    "[1]": { type: "cell", ref: "I2" },
-    "[2]": { type: "cell", ref: "G2" },
-    "[3]": { type: "cell", ref: "H2"},
-    "[4]": { type: "cell", ref: "J2"},
-  },
-  5: {
-    "[1]": { type: "cell", ref: "AN2" },
-    "[2]": { type: "cell", ref: "AP2" },
-  },
-  6: {
-     "[1]": { type: "cell", ref: "AQ2" },
-     "[2]": { type: "cell", ref: "AR2" },
-     "[3]": { type: "cell", ref: "AS2"},
-  },
-  7: {
-    "[1]": { type: "cell", ref: "AT2" },
-    "[2]": { type: "join", refs: ["AU2", "AV2"], joinWith: " "},
-    "[3]": { type: "cell", ref: "AX2"},
-    "[4]": { type: "cell", ref: "AY2"},
-  },
-  8: {
-    "[1]": { type: "cell", ref: "AL2" },
-    "[2]": { type: "cell", ref: "BA2" },
-    "[3]": { type: "join", refs: ["BC2", "BD2"], joinWith: " "},
-  },
-  9: {
-    "[1]": { type: "join", refs: ["BF2", "BG2"], joinWith: " " },
     "[2]": { type: "const", value: "N/A" },
   },
- 10: {
-    "[1]": { type: "cell", ref: "EW2" },
-    "[2]": { type: "join", refs: ["EL2", "EM2"], joinWith: " "},
-  },
-};
+
+  9: {
+    "[1]": { type: "cell", ref: "BW2" }, // Reports generated
+    "[2]": { type: "cell", ref: "BZ2" }, // Training planned
+    "[3]": {
+      type: "join",
+      refs: ["BR2", "BS2"],
+      joinWith: " ",
+    }, // Monitoring
 
 
 const SLIDE_DEFS: Array<SlideType & { mapping: SlideMapping }> = [
